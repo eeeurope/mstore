@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e16">
+<meta name="description" content="Apps and games from the moon ecosystem and Moston. Free APKs and browser games.">
+<meta property="og:title" content="mStore">
+<meta property="og:description" content="Apps and games from the moon ecosystem and Moston.">
+<meta property="og:image" content="https://eeeurope.github.io/mstore/icons/share.png">
+<title>mStore</title>
+<link rel="icon" href="icons/mstore.png">
+<link rel="apple-touch-icon" href="icons/mstore.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/NimbusSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<button id="back" class="glass round off" data-glass="lens" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.500 6.500"/></svg></button>
+<main id="view"></main>
+<div class="dock"><nav id="nav" aria-label="Main">
+<div class="bar glass" data-glass="bar"></div>
+<div class="items">
+<a href="#/"><svg viewBox="0 0 24 24"><path d="M4 11.200 12 4.500l8 6.700V19a1 1 0 0 1-1 1h-4.500v-5.500h-5V20H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="#/all"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="3.250"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="3.250"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/></svg>All</a>
+<a href="#/search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m15.500 15.500 4.500 4.500"/></svg>Search</a>
+</div>
+<div class="lens" data-glass="pick"></div>
+</nav></div>
+<div id="toast" class="glass off" data-glass="bar" role="status"></div>
+<noscript>mStore needs JavaScript.</noscript>
+<script src="glass.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
