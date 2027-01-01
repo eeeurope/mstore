@@ -14,11 +14,11 @@ root.classList.add(live?'liquid':still?'opaque':'frost');
 
 /* bevel: width of the bent edge, bend: how far it pulls, blur, split: colour fringe, vivid: saturation */
 var KINDS={
-  bar:{bevel:22,bend:34,blur:4,split:.10,vivid:1.5},
-  field:{bevel:22,bend:34,blur:7,split:.10,vivid:1.4},
-  lens:{bevel:18,bend:30,blur:1.5,split:.14,vivid:1.5},
-  pick:{bevel:26,bend:17,blur:.5,split:.09,vivid:1.15},
-  panel:{bevel:26,bend:52,blur:5,split:.10,vivid:1.6}
+  bar:{bevel:22,bend:34,blur:3,split:.035,vivid:1.15},
+  field:{bevel:22,bend:34,blur:6,split:.035,vivid:1.15},
+  lens:{bevel:18,bend:32,blur:1.2,split:.06,vivid:1.15},
+  pick:{bevel:24,bend:20,blur:0,split:.08,vivid:1},
+  panel:{bevel:26,bend:50,blur:4,split:.035,vivid:1.3}
 };
 
 function chart(w,h,r,k){
@@ -67,6 +67,7 @@ function build(w,h,r,kind){
   return made[key]='url(#'+id+')';
 }
 function fit(el){
+  if(window.glass.hold) return; /* something is in flight: its size is changing every frame */
   var w=el.offsetWidth,h=el.offsetHeight;
   if(!w||!h) return;
   var r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2);

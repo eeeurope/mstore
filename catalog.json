@@ -6,7 +6,7 @@
   {
    "id": "moon",
    "title": "moon app ecosystem",
-   "about": "Small, fast Android apps that work together. No ads, no accounts.",
+   "about": "Featherlight, lightning-fast, gorgeous apps that work as one. No ads, no accounts, no nonsense: even your crusty old Android gets a second wind.",
    "faces": [
     "launcher",
     "eemg",
@@ -17,8 +17,8 @@
   },
   {
    "id": "mostonian",
-   "title": "Mostonian games",
-   "about": "Games and experiments, in the browser or as an APK.",
+   "title": "Micronational games",
+   "about": "Small nations, big legends. Step into the finest games ever crafted by the micronations of Kyiv.",
    "faces": [
     "timeart",
     "zhilets",
