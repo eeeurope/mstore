@@ -106,7 +106,7 @@ img,.ph{flex:none}
 .btn.down{border-radius:16px;--ra:16px;--rb:16px}
 .soon{color:#fff;padding:14px;font-weight:700}
 p.text{padding:0 20px;white-space:pre-line}
-.shots{display:flex;gap:8px;overflow-x:auto;padding:0 12px;scroll-snap-type:x proximity}.shots img{height:380px;border-radius:26px;scroll-snap-align:center}
+.shots{display:flex;gap:8px;overflow-x:auto;padding:0 12px;scroll-snap-type:x proximity}.shots img{max-width:86%;max-height:380px;align-self:center;border-radius:26px;scroll-snap-align:center}
 dl{margin:0 12px;background:var(--line);border-radius:28px;padding:8px 20px}
 dl div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:10px 0}
 dt{color:var(--var);flex:none}dd{text-align:right;font-family:var(--mono);font-size:13px}
