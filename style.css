@@ -111,6 +111,7 @@ dl{margin:0 12px;background:var(--line);border-radius:28px;padding:8px 20px}
 dl div{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:10px 0}
 dt{color:var(--var);flex:none}dd{text-align:right;font-family:var(--mono);font-size:13px}
 .hash{font-size:11px;word-break:break-all;color:var(--var)}
+.shots video{flex:none;scroll-snap-align:center;align-self:center;width:86%;max-width:640px;aspect-ratio:16/9;border-radius:26px;background:var(--line)}
 .talk{padding:0 12px}
 
 /* author */

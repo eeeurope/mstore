@@ -351,6 +351,33 @@
    "release": ""
   },
   {
+   "id": "icecream",
+   "title": "IceCream Neighbour Escape 3D",
+   "author": "meizou",
+   "kind": "game",
+   "category": "Game",
+   "short": "Horror escape from the ice cream man",
+   "description": "Главный герой по имени Боб переезжает в небольшой сельский городок и селится рядом с домом, где живёт внешне дружелюбный мороженщик, славящийся в поселке своей крайне вкусной продукцией. Вскоре Боб выясняет, что этот сосед приобрел фургон для упрощения своей торговли, а владелец фургона, живущий в соседнем поселке, загадочным образом исчез. Заподозрив неладное, герой решает тайно проникнуть в дом, чтобы отыскать спрятанные улики, записки, украденные драгоценности.\n\nГерою предстоит проникнуть в дом и находить предметы, подводящие к разгадыванию загадки. На пути ему встанет Мороженщик, жаждущий расправиться со свидетелем.",
+   "version": "",
+   "updated": "2027-01-02",
+   "size": 52141956,
+   "minSdk": 24,
+   "package": "com.frost.neighbor",
+   "sha256": "2cfe7a2c499ea9bf6c164c5a6f18863eae7954ad2ca6d65d17dd96bfd524f244",
+   "icon": "icons/icecream.png",
+   "apk": "files/icecream-neighbour-escape.apk",
+   "play": "",
+   "donate": "",
+   "video": "screens/icecream-trailer.mp4",
+   "screens": [
+    "screens/icecream-1.jpg",
+    "screens/icecream-2.jpg",
+    "screens/icecream-3.jpg"
+   ],
+   "collection": "mostonian",
+   "release": ""
+  },
+  {
    "id": "felix",
    "title": "Seven Nights at Felix",
    "author": "meizou",

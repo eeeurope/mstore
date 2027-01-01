@@ -217,7 +217,7 @@ function page(a){
   (a.play?'<a class="btn main" href="'+esc(a.play)+'" data-file>Play in browser</a>':'')+
   (a.apk?'<a class="btn '+(a.play?'glass" data-glass="bar':'main')+'" href="'+esc(a.apk)+'" download data-file>Download APK <span class="mono">'+size(a.size)+'</span></a>':'')+
   (ready(a)?'':'<div class="soon">'+(a.out?'Out now · download not added yet':due(a)?'Coming '+due(a).day+' '+due(a).month:'Coming soon')+'</div>')+donate(a.donate||au.donate)+'</div></div>'+
-  (a.screens.length?'<h2>Screenshots</h2><div class="shots">'+a.screens.map(function(s){return '<img src="'+esc(s)+'" alt="Screenshot of '+esc(a.title)+'" loading="lazy">'}).join('')+'</div>':'')+
+  (a.video||a.screens.length?'<h2>'+(a.video?'Video and screenshots':'Screenshots')+'</h2><div class="shots">'+(a.video?'<video src="'+esc(a.video)+'#t=0.001" controls playsinline preload="metadata" aria-label="Video of '+esc(a.title)+'"></video>':'')+a.screens.map(function(s){return '<img src="'+esc(s)+'" alt="Screenshot of '+esc(a.title)+'" loading="lazy">'}).join('')+'</div>':'')+
   (a.description?'<h2>About</h2><p class="text">'+esc(a.description)+'</p>':'')+
   '<h2>Information</h2><dl>'+info.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+(a.sha256?'<div><dt>SHA-256</dt><dd class="hash">'+esc(a.sha256)+'</dd></div>':'')+'</dl>'+
   (DB.site.giscus?'<h2>Comments</h2><div class="talk"></div>':'')+
