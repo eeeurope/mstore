@@ -15,7 +15,7 @@
      back    () => bool          the back button did something inside the game
    }) */
 (function(){
-var C=self.Cloud0,store=C.store,HERE=document.currentScript.src.replace(/moon\/moon\.js.*$/,'');
+var C=self.Cloud0,store=C.store,HERE=document.currentScript.src.replace(/moon\/moon\.js.*$/,''),SITE=self.MOON_SITE||HERE; /* inside an APK the files are local and the pages are on the site */
 var T={
 ru:{lead:'один аккаунт на все игры и приложения moon. прогресс идёт следом на любой телефон и компьютер.',in:'вход',fresh:'новый аккаунт',mail:'почта',word:'пароль',word6:'пароль, от 6 символов',nick:'ник, как тебя называть',go:'sign in with moon',make:'создать аккаунт moon',as:'продолжить как ',other:'другой аккаунт',forgot:'забыл пароль',going:'входим…',making:'создаём…',
 ok:'всё сохранено',busy:'синхронизация…',away:'нет связи',wrong:'не получилось',later:'новое сохранение ждёт',laterSub:'загрузится, когда закончится бой',now:'нажми, чтобы синхронизировать',keep:'прогресс цел, отправится позже',hub:'управлять аккаунтом',hubSub:'ник, устройства и данные, в hub',out:'выйти в этой игре',outSub:'прогресс останется здесь и в облаке',what:'что такое учётная запись moon?',close:'закрыть',
@@ -159,6 +159,8 @@ function stage(){
   /* touches and keys of the panel are not for the game under it */
   ['keydown','keyup','keypress','pointerdown','pointerup','pointermove','mousedown','mouseup','mousemove','touchstart','touchmove','touchend','wheel','click','contextmenu'].forEach(function(n){host.addEventListener(n,function(e){if(n==='keydown'&&e.key==='Escape')close();e.stopPropagation()})});
   root.querySelector('.veil').onclick=close;
+  /* the keyboard takes the lower half: bring the field being typed in into sight */
+  root.querySelector('.box').addEventListener('focusin',function(e){var f=e.target;if(f.tagName==='INPUT')setTimeout(function(){f.scrollIntoView({block:'center'})},350)});
 }
 function all(){return root&&root.querySelector('.all')}
 function opened(){var a=all();return !!a&&a.classList.contains('up')}
@@ -171,7 +173,7 @@ function close(){
   var a=all();a.classList.remove('up');host.style.pointerEvents='none';setTimeout(function(){if(!a.classList.contains('up')){a.hidden=true;root.querySelector('.box').innerHTML=''}},320);
 }
 function note(s){stage();var n=root.querySelector('.note');n.textContent=s;n.classList.add('on');clearTimeout(note.t);note.t=setTimeout(function(){n.classList.remove('on')},2600)}
-function head(title){return '<div class="grip"></div><header><h2>'+esc(title)+'</h2><a class="ib q" href="'+HERE+'moon/" target="_blank" rel="noopener" aria-label="'+esc(t('what'))+'" title="'+esc(t('what'))+'">?</a><button class="ib x" aria-label="'+esc(t('close'))+'">'+X+'</button></header>'}
+function head(title){return '<div class="grip"></div><header><h2>'+esc(title)+'</h2><a class="ib q" href="'+SITE+'moon/" target="_blank" rel="noopener" aria-label="'+esc(t('what'))+'" title="'+esc(t('what'))+'">?</a><button class="ib x" aria-label="'+esc(t('close'))+'">'+X+'</button></header>'}
 var form={fresh:false,other:false,mail:'',word:'',nick:'',err:'',busy:''};
 function draw(fresh){
   if(!opened()&&!fresh) return;
@@ -185,7 +187,7 @@ function inside(box,fresh){
   var b={ok:[t('ok'),(ago(mark().t)?ago(mark().t)+', ':'')+t('now')],busy:[t('busy'),' '],away:[t('away'),t('keep')],wrong:[t('wrong'),said],later:[t('later'),t('laterSub')]}[state];
   box.innerHTML=head('moon account')+'<div class="who">'+face()+'<div><b>'+esc(C.name())+'</b><span class="mono">'+esc(C.acc().mail)+'</span></div></div>'+
   '<button class="sync'+(state==='busy'?' turn':'')+'"><div><b>'+esc(b[0])+'</b><span class="mono">'+esc(b[1])+'</span></div>'+SPIN+'</button>'+
-  '<div class="list"><a class="row" href="'+HERE+'hub/#/account" target="_blank" rel="noopener"><div><b>'+esc(t('hub'))+'</b><span class="mono">'+esc(t('hubSub'))+'</span></div>'+ARROW+'</a><button class="row out"><div><b>'+esc(t('out'))+'</b><span class="mono">'+esc(t('outSub'))+'</span></div>'+ARROW+'</button></div>';
+  '<div class="list"><a class="row" href="'+SITE+'hub/#/account" target="_blank" rel="noopener"><div><b>'+esc(t('hub'))+'</b><span class="mono">'+esc(t('hubSub'))+'</span></div>'+ARROW+'</a><button class="row out"><div><b>'+esc(t('out'))+'</b><span class="mono">'+esc(t('outSub'))+'</span></div>'+ARROW+'</button></div>';
   box.querySelector('.sync').onclick=function(){sync(true)};
   box.querySelector('.out').onclick=function(){leave();note(t('outed'));close()};
 }
@@ -262,6 +264,9 @@ self.Moon={
     if(on()) sync(true);
   },
   open:open,close:close,sync:sync,moon:moon,
+  /* for the Android wrappers: the app is going away, and the back button over the panel */
+  away:bye,
+  dismiss:function(){if(!opened())return false;close();return true},
   /* nick in the account, '' when this game is not connected */
   name:function(){return cfg&&on()?C.name():''},
   get state(){return state}
