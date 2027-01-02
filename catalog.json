@@ -2,9 +2,10 @@
  "site": {
   "giscus": null
  },
+ "notices": {"beta": {"title": "Beta: major update in progress", "text": ["Moon ecosystem apps are still in beta and are moving to a brand-new design."]}, "notes": {"title": "Beta: major update in progress", "text": ["Moon ecosystem apps are still in beta and are moving to a brand-new design.", "Notes is also getting a new data storage system, so its download is paused for now to prevent conflicts and errors with old versions. We recommend waiting for the update before you dive in."]}},
  "collections": [
   {
-   "id": "moon",
+   "id": "moon", "notice": "beta",
    "title": "moon app ecosystem",
    "about": "Featherlight, lightning-fast, gorgeous apps that work as one. No ads, accounts optional, no nonsense: even your crusty old Android gets a second wind.",
    "faces": [
@@ -50,7 +51,7 @@
  ],
  "apps": [
   {
-   "id": "notes",
+   "id": "notes", "notice": "notes",
    "title": "Notes",
    "author": "timosha",
    "kind": "app",
@@ -59,19 +60,19 @@
    "description": "Text with markdown and drawing on top of it, sorted into folders.",
    "version": "3.2",
    "updated": "2027-01-02",
-   "size": 394263,
+   "size": 0,
    "minSdk": 14,
    "package": "com.moon.notes",
-   "sha256": "c1fec87759f333ebeb43c17874e6cb9854a015a9820d31d61b4e5621eda5fbd6",
+   "sha256": "",
    "icon": "icons/notes.png",
-   "apk": "files/notes-3.2.apk",
+   "apk": "",
    "play": "",
    "donate": "",
    "screens": [],
    "collection": "moon"
   },
   {
-   "id": "ordex",
+   "id": "ordex", "notice": "beta",
    "title": "Ordex",
    "author": "timosha",
    "kind": "app",
@@ -92,7 +93,7 @@
    "collection": "moon"
   },
   {
-   "id": "croquis",
+   "id": "croquis", "notice": "beta",
    "title": "Croquis",
    "author": "timosha",
    "kind": "app",
@@ -113,7 +114,7 @@
    "collection": "moon"
   },
   {
-   "id": "wavedit",
+   "id": "wavedit", "notice": "beta",
    "title": "Wavedit",
    "author": "timosha",
    "kind": "app",
@@ -176,7 +177,7 @@
    "collection": "moon"
   },
   {
-   "id": "dialer",
+   "id": "dialer", "notice": "beta",
    "title": "Dialer",
    "author": "timosha",
    "kind": "app",
@@ -218,7 +219,7 @@
    "collection": "moon"
   },
   {
-   "id": "etherbox",
+   "id": "etherbox", "notice": "beta",
    "title": "Etherbox",
    "author": "timosha",
    "kind": "app",
@@ -239,7 +240,7 @@
    "collection": "moon"
   },
   {
-   "id": "launcher",
+   "id": "launcher", "notice": "beta",
    "title": "Launcher",
    "author": "timosha",
    "kind": "app",

@@ -196,8 +196,12 @@ function home(){
   view.innerHTML='<div class="top"><h1>mStore</h1></div><div class="leads">'+DB.collections.map(function(c){
     return '<a class="lead '+esc(c.id)+'" href="#/c/'+esc(c.id)+'">'+art(c)+plate(c,true)+'</a>'}).join('')+'</div>';
 }
+function notice(x){ /* a warning about a collection or an app; the texts are in catalog.json, notices */
+  var n=x.notice&&DB.notices&&DB.notices[x.notice];
+  return n?'<div class="alert" role="note"><i aria-hidden="true">!</i><div><b>'+esc(n.title)+'</b>'+n.text.map(function(t){return '<p>'+esc(t)+'</p>'}).join('')+'</div></div>':'';
+}
 function shelf(c){
-  view.innerHTML='<div class="cover '+esc(c.id)+'">'+art(c)+plate(c)+'</div><p class="lede">'+esc(c.about)+'</p>'+rows(readyFirst(inside(c.id)));
+  view.innerHTML='<div class="cover '+esc(c.id)+'">'+art(c)+plate(c)+'</div>'+notice(c)+'<p class="lede">'+esc(c.about)+'</p>'+rows(readyFirst(inside(c.id)));
 }
 function all(){
   var list=DB.apps.filter(function(a){return tab==='all'||a.kind===tab});
@@ -216,7 +220,7 @@ function page(a){
   view.innerHTML='<div class="stage '+esc(a.collection)+'"><i class="shape"></i>'+pic(a)+'<h1>'+esc(a.title)+'</h1><a class="by" href="#/author/'+esc(au.id)+'">'+esc(au.name)+'</a><div class="acts">'+
   (a.play?'<a class="btn main" href="'+esc(a.play)+'" data-file>'+(a.kind==='game'?'Play':'Open')+' in browser</a>':'')+
   (a.apk?'<a class="btn '+(a.play?'glass" data-glass="bar':'main')+'" href="'+esc(a.apk)+'" download data-file>Download APK <span class="mono">'+size(a.size)+'</span></a>':'')+
-  (ready(a)?'':'<div class="soon">'+(a.out?'Out now · download not added yet':due(a)?'Coming '+due(a).day+' '+due(a).month:'Coming soon')+'</div>')+donate(a.donate||au.donate)+'</div></div>'+
+  (ready(a)?'':'<div class="soon">'+(a.out?'Out now · download not added yet':due(a)?'Coming '+due(a).day+' '+due(a).month:'Coming soon')+'</div>')+donate(a.donate||au.donate)+'</div></div>'+notice(a)+
   (a.video||a.screens.length?'<h2>'+(a.video?'Video and screenshots':'Screenshots')+'</h2><div class="shots">'+(a.video?'<video src="'+esc(a.video)+'#t=0.001" controls playsinline preload="metadata" aria-label="Video of '+esc(a.title)+'"></video>':'')+a.screens.map(function(s){return '<img src="'+esc(s)+'" alt="Screenshot of '+esc(a.title)+'" loading="lazy">'}).join('')+'</div>':'')+
   (a.description?'<h2>About</h2><p class="text">'+esc(a.description)+'</p>':'')+
   '<h2>Information</h2><dl>'+info.map(function(r){return '<div><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('')+(a.sha256?'<div><dt>SHA-256</dt><dd class="hash">'+esc(a.sha256)+'</dd></div>':'')+'</dl>'+

@@ -15,6 +15,7 @@ Add an object to `apps`. Without `apk` and `play` it is shown as "Coming soon", 
 - `apk`: path in `files/`, or a full link to a GitHub Releases file (use it for anything over 25 MB).
 - `play`: `games/<id>/` or the full address of a game already deployed elsewhere.
 - `collection`: `moon` or `mostonian`; `kind`: `app` or `game`; `author`: an id from `authors`.
+- `notice`: key of a warning in the top-level `notices` (collections take it too).
 - `screens`: list of pictures. `video`: an MP4 shown first in the same row. `donate`: link; when empty, the author's one is used, and without both the button is hidden.
 
 ## Moon account in the browser
