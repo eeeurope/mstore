@@ -135,3 +135,4 @@ iframe.site{position:absolute;left:0;top:calc(64px + var(--top));width:100%;heig
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition-duration:.01s!important}}
 .over>.sheet,.over>.drop{position:absolute}
 .classic .row,.classic .way,.classic #bar .plate,.classic #bar .ico,.classic #foot .keys,.classic #foot .keys button,.classic .btn,.classic .rise,.classic .drop button{border-radius:0}
+.row>.near{position:absolute;right:6px;top:4px;font-size:17px;color:var(--mut)}

@@ -370,10 +370,11 @@ function first(){
   b.appendChild(put(el('<div class="pad"></div>'),[segments(THEMES,THEMES.indexOf(o.theme),function(i){restyle('theme',THEMES[i])})]));
   head('moon account','optional, everything works the same without it');
   var who=el('<div></div>');b.appendChild(who);
+  function asked(r){var h=help();h.classList.add('near');r.appendChild(h);return r}
   s.update=function(){
     who.innerHTML='';
-    if(inside()) who.appendChild(group([line('moon','signed in as '+C.name(),C.acc().mail,icon('check','full'))]));
-    else{var r=line('moon','not signed in','one account for all moon apps and games. your progress follows you');r.querySelector('div').appendChild(rise('sign in with moon',function(){enter(s.update)}));who.appendChild(group([r]))}
+    if(inside()) who.appendChild(group([asked(line('moon','signed in as '+C.name(),C.acc().mail))]));
+    else{var r=line('moon','not signed in','one account for all moon apps and games. your progress follows you');r.querySelector('div').appendChild(rise('sign in with moon',function(){enter(s.update)}));who.appendChild(group([asked(r)]))}
   };
   var good=el('<div></div>');b.appendChild(good);
   s.needs=function(){
