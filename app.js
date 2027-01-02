@@ -214,7 +214,7 @@ function page(a){
   var like=readyFirst(DB.apps.filter(function(b){return b!==a&&b.collection===a.collection}).sort(function(x,y){return (y.category===a.category)-(x.category===a.category)})).slice(0,4);
   var info=[['Author',au.name],['Version',a.version],['Updated',a.updated],['Size',a.size?size(a.size):''],['Requires',a.minSdk?'Android '+(ANDROID[a.minSdk]||'API '+a.minSdk)+'+':''],['Category',a.category],['Package',a.package]].map(function(r){return [r[0],r[1]||'—']});
   view.innerHTML='<div class="stage '+esc(a.collection)+'"><i class="shape"></i>'+pic(a)+'<h1>'+esc(a.title)+'</h1><a class="by" href="#/author/'+esc(au.id)+'">'+esc(au.name)+'</a><div class="acts">'+
-  (a.play?'<a class="btn main" href="'+esc(a.play)+'" data-file>Play in browser</a>':'')+
+  (a.play?'<a class="btn main" href="'+esc(a.play)+'" data-file>'+(a.kind==='game'?'Play':'Open')+' in browser</a>':'')+
   (a.apk?'<a class="btn '+(a.play?'glass" data-glass="bar':'main')+'" href="'+esc(a.apk)+'" download data-file>Download APK <span class="mono">'+size(a.size)+'</span></a>':'')+
   (ready(a)?'':'<div class="soon">'+(a.out?'Out now · download not added yet':due(a)?'Coming '+due(a).day+' '+due(a).month:'Coming soon')+'</div>')+donate(a.donate||au.donate)+'</div></div>'+
   (a.video||a.screens.length?'<h2>'+(a.video?'Video and screenshots':'Screenshots')+'</h2><div class="shots">'+(a.video?'<video src="'+esc(a.video)+'#t=0.001" controls playsinline preload="metadata" aria-label="Video of '+esc(a.title)+'"></video>':'')+a.screens.map(function(s){return '<img src="'+esc(s)+'" alt="Screenshot of '+esc(a.title)+'" loading="lazy">'}).join('')+'</div>':'')+

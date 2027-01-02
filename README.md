@@ -17,6 +17,13 @@ Add an object to `apps`. Without `apk` and `play` it is shown as "Coming soon", 
 - `collection`: `moon` or `mostonian`; `kind`: `app` or `game`; `author`: an id from `authors`.
 - `screens`: list of pictures. `video`: an MP4 shown first in the same row. `donate`: link; when empty, the author's one is used, and without both the button is hidden.
 
+## Moon account in the browser
+- `moon/` is a hidden page that explains the account in Russian, Ukrainian or English, by the language of the device. Every app and game that works with the account has a «?» that leads there. It is not linked from the store.
+- `moon/cloud.js` sign-in and documents in Firebase, one sign-in for the whole site. `moon/moon.js` syncs the save of a web game and draws the panel.
+- To connect a game: put it in `games/<id>/`, add `cloud.js`, `moon.js` and a `moon-link.js` with `Moon.start({...})`; the options are described at the top of `moon.js`. Add its save to `hub/games.js`.
+- A game or an app deletes only its own copy in the cloud, and only from hub. The account is deleted in hub.
+- `hub/` is hub for the browser: the same screens as in the app. What is different: it manages the games that live in this browser, not the apps on the phone.
+
 ## Comments
 Set `site.giscus` to `{"repo":"","repoId":"","category":"","categoryId":""}` with the values from giscus.app.
 
